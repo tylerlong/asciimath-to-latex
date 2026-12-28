@@ -1123,7 +1123,7 @@ function AMTparseSexpr(str: string): [string | null | undefined, string] {
         } else {
           st = result[0].substr(6, 7);
           if (st === '\\rbrace') {
-            leftchop = 13;
+            leftchop = 6;
           }
         }
       }
@@ -1347,7 +1347,7 @@ function AMTparseExpr(str: string, rightbracket: number | boolean) {
       node += '{' + result[0] + '}';
       newFrag += node;
       symbol = AMgetSymbol(str);
-    } else if (node !== undefined) newFrag += node;
+    } else if (node !== undefined && node !== null) newFrag += node;
   } while (
     ((symbol.ttype !== RIGHTBRACKET &&
       (symbol.ttype !== LEFTRIGHT || rightbracket)) ||
